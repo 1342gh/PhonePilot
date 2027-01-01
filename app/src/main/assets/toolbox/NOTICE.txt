@@ -1,0 +1,35 @@
+AI控制台 Bundled Android Image / Linux Tools
+============================================
+
+These binaries are unpacked at first use into the app's private files directory and are run as
+root via the app's already-authorized Root shell. They are not executed by the app process itself.
+
+magiskboot (libmagiskboot.so) and busybox (libbusybox.so) — Magisk v31.1
+  Source: https://github.com/topjohnwu/Magisk/releases/tag/v31.1
+  License: GNU General Public License v3.0 (see LICENSE-Magisk.txt)
+  BusyBox is GPLv2; this is the BusyBox build shipped by Magisk 31.1 (v1.36.1.1 topjohnwu).
+
+payload-dumper-go 2.1.0 (linux/arm64)
+  Source: https://github.com/ssut/payload-dumper-go/releases/tag/2.1.0
+  License: Apache License 2.0 (see LICENSE-payload-dumper-go.txt)
+
+lpunpack (lpunpack-go) v1.0.7 (linux/arm64)
+  Source: https://github.com/soe1hom-arch/lpunpack-go/releases/tag/v1.0.7
+  License: Apache License 2.0 (see LICENSE-lpunpack.txt)
+
+simg2img and img2simg (aarch64 prebuilt)
+  Source: https://github.com/Android-Boot-Manager/Toolkit
+  Derived from AOSP system/core/libsparse (Apache License 2.0).
+
+7zzs 26.06 (static Linux arm64)
+  Source: https://github.com/ip7z/7zip/releases/tag/26.06
+  License: see LICENSE-7zip.txt (LGPL-2.1-or-later / BSD-3-Clause and 7-Zip terms).
+  Used here for ext4 listing/extraction (ext2/ext3/ext4 handler).
+
+mke2fs 1.47.2 (static aarch64); from android-sdk-tools platform-tools
+  Source: https://github.com/lzhiyong/android-sdk-tools/releases/tag/37.0.0
+  Android SDK tools packaging: Apache-2.0 (see LICENSE-Android-SDK-tools.txt).
+  e2fsprogs is GPL-2.0-or-later (libs LGPL-2.0-or-later/BSD/MIT; see LICENSE-e2fsprogs.txt).
+  Used to create a new ext4 image from a directory (`mke2fs -d`).
+
+License texts are included in this directory. Additional source/notice details are linked in README.

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">AI控制台</string>
+    <string name="accessibility_service_label">AI控制台 屏幕自动化</string>
+    <string name="accessibility_service_description">观察屏幕并代表你执行点按、输入、滚动等操作，用于 AI 完成任务。AI控制台 只在任务运行期间、按你授权的范围和确认规则操作。</string>
+    <string name="foreground_channel_name">AI 任务</string>
+    <string name="foreground_channel_description">AI 任务运行期间的通知</string>
+    <string name="foreground_notification_title">AI控制台 正在运行任务</string>
+    <string name="ime_label">AI控制台 输入</string>
+    <string name="module_description">AI控制台 LSPosed 模块：基于 libxposed API 102 的加载诊断与后续系统扩展入口，当前不修改目标应用行为。</string>
+</resources>

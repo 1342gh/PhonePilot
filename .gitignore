@@ -1,0 +1,15 @@
+.gradle/
+.gradle-home/
+.tmp/
+.kotlin/
+.tools/
+build/
+*/build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
