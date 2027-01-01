@@ -178,6 +178,8 @@ class AppContainer(context: Context) {
         settings = settings,
         runtime = runtime,
         settingsProvider = { settingsRepository.current() },
-        onPlanApproved = { settingsRepository.update(planMode = false) }
+        onPlanApproved = { settingsRepository.update(planMode = false) },
+        builtinCatalog = builtinTools(),
+        registryProvider = { registry(extraTools, settingsRepository.current()) }
     )
 }

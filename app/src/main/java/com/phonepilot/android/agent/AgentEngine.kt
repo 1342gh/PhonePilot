@@ -25,7 +25,7 @@ import kotlin.coroutines.coroutineContext
 
 class AgentEngine(
     private val llm: LlmClient,
-    private val registry: ToolRegistry,
+    private var registry: ToolRegistry,
     private val services: AgentServices,
     private val policy: SafetyPolicy,
     private val settings: AppSettings,
@@ -33,7 +33,11 @@ class AgentEngine(
     /** Reads the latest settings; used to revalidate a tool after a (potentially long) approval. */
     private val settingsProvider: suspend () -> AppSettings = { settings },
     /** Persists the plan-mode exit after the user approves a submitted plan. */
-    private val onPlanApproved: suspend () -> Unit = {}
+    private val onPlanApproved: suspend () -> Unit = {},
+    /** All built-in tools including currently disabled/hidden ones, for the model-facing catalog. */
+    private val builtinCatalog: List<Tool> = emptyList(),
+    /** Rebuilds the active registry from the latest settings before each model request. */
+    private val registryProvider: (suspend () -> ToolRegistry)? = null
 ) {
 
     private data class PreparedBatchCall(
@@ -130,6 +134,15 @@ class AgentEngine(
                     "当前屏幕观察：\n${snapshot.toPromptText()}$budgetHint"
             )
 
+            registryProvider?.let { provider ->
+                val refreshed = provider()
+                val previousNames = registry.all().map { it.name }
+                val refreshedNames = refreshed.all().map { it.name }
+                registry = refreshed
+                if (refreshedNames != previousNames && messages.isNotEmpty()) {
+                    messages[0] = ChatMessage("system", systemPrompt())
+                }
+            }
             val reply = try {
                 modelRequests++
                 llm.chat(messages, registry.definitions())
@@ -712,6 +725,9 @@ class AgentEngine(
 
     private fun systemPrompt(): String {
         val capabilities = CapabilityPolicies.effective(settings)
+        val availableTools = registry.all()
+        val availableNames = availableTools.map { it.name }.toSet()
+        val unavailableBuiltin = builtinCatalog.map { it.name }.filter { it !in availableNames }
         val customHint = if (settings.permissionMode == PermissionMode.CUSTOM) {
             "\n\n当前能力级策略：" +
                 CapabilityCategory.entries.joinToString("、") { category ->
@@ -788,7 +804,11 @@ class AgentEngine(
         16. 音视频处理：优先用内置的 ffmpeg 工具，不要用 shell_exec 找 ffmpeg 可执行文件（本机没有 ffmpeg CLI，内置库不走 Root）。先用 action=info 查看时长/流/分辨率；抽音轨用 extract_audio；转码用 transcode；压缩视频用 compress_video；生成缩略图用 thumbnail。input/output 必须为绝对路径，输出已存在默认拒绝，确认覆盖才传 overwrite=true；较长任务传 timeout_seconds。文件黑白名单对 input/output 同样生效，不要用 ffmpeg 或 shell 绕过。不要用它下载网络 URL（它只读本机文件）。
         17. Android 镜像/升级包：优先用 android_image 工具，不要用 shell 猜解包。先 action=probe 识别；压缩的 kernel 用 kernel_decompress 自动解压（kernel_compress 再压缩，format 默认 gzip）；要读 kernel 内嵌的 CONFIG 配置，用 **kernel_config**（input 是 boot_unpack 或 kernel_decompress 得到的已解压 kernel，output 写 .config/.txt；不要用 awk/strings/gunzip 拼二进制流，BusyBox awk 遇 NUL 会静默返回空并导致重复循环）；boot/recovery/init_boot/vendor_boot 用 boot_unpack（magiskboot，返回码 3 的 vendor_boot 也算成功）；要改后重打包用 boot_repack，input 仍给原始镜像、work_dir 给解包目录；sparse 转 raw 用 sparse_to_raw / raw_to_sparse；super 用 super_extract（支持 sparse 自动转 raw；输出 system/vendor 等分区镜像）；payload.bin 或含它的 OTA zip 用 payload_list / payload_extract（partitions 可用逗号指定）；EROFS 用 erofs_extract。ext4 镜像用 ext4_list / ext4_extract 查看或解出目录；ext4_repack 的 input 是源目录、output 是新 ext4 镜像（可设 size_mb/block_size，它不是 Android fs_config/AVB 签名镜像）；f2fs 目前只识别。input/output/work_dir 必须绝对路径；提取目录必须不存在或为空，文件已存在默认拒绝，overwrite=true 才覆盖；遵守文件黑白名单。不要声称能重打包 super。长操作设 timeout_seconds。
         18. 文件格式与归档：先 file_inspect 按文件头识别真实类型（不要只看扩展名）；压缩包/ramdisk 用 file_archive 的 list 先看条目，extract 输出目录必须不存在（overwrite=true 才替换），create 的 input 是源目录、output 扩展名决定 .zip/.tar/.tar.gz/.tgz/.tar.bz2/.cpio。file_archive 只支持这些格式；7z/RAR/加密 OEM 包或未知格式要明确说尚未支持，不要声称已解包。输入输出受文件黑白名单和当前权限档位约束，解压后核对条目。
-        19. 可用工具：${registry.all().joinToString("、") { it.name }}。
+        19. 当前可用工具（${availableTools.size} 个）：${availableTools.joinToString("、") { it.name }}。${
+            if (builtinCatalog.isEmpty()) ""
+            else if (unavailableBuiltin.isEmpty()) "\n        软件内置工具已全部可用。"
+            else "\n        软件内置但当前不可用（已停用、未授权或后端不可用；不要调用，可提示用户到“更多 → 工具管理”启用或检查授权）：${unavailableBuiltin.joinToString("、")}。"
+        }
     """.trimIndent() + readOnlyHint + customHint + noRootHint
     }
 

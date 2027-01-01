@@ -28,8 +28,8 @@ android {
         applicationId = "com.phonepilot.android"
         minSdk = 30
         targetSdk = 35
-        versionCode = 63
-        versionName = "0.30.0"
+        versionCode = 64
+        versionName = "0.31.0"
         vectorDrawables { useSupportLibrary = true }
         ndk {
             // Keep the sideloaded APK smaller: target phone is arm64-v8a. FFmpegKit also

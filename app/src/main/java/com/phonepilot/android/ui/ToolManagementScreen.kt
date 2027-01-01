@@ -47,7 +47,7 @@ fun ToolManagementScreen(vm: MainViewModel, onBack: () -> Unit) {
         Column(Modifier.fillMaxSize().systemBarsPadding()) {
             PilotTopBar("工具管理", onBack)
             Text(
-                "停用的内置工具不会出现在 Agent 的工具列表里，下一轮任务生效。点“说明”查看用途与参数。",
+                "停用的内置工具不会出现在 Agent 的工具列表；修改在下一次模型请求生效（运行中的任务也会刷新）。点“说明”查看用途与参数。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)

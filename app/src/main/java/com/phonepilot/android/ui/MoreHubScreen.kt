@@ -85,7 +85,7 @@ fun MoreHubScreen(
                 MoreEntry("文件管理", "双面板、多选复制/移动/删除、搜索、书签、回收站、压缩包与 APK 信息", onOpenFileManager)
                 MoreEntry("文件编辑器", "打开文件、浏览目录、编辑并保存文本（UTF-8）", onOpenEditor)
                 MoreEntry("浏览器", "内置 WebView 浏览器：地址栏、搜索、前进后退、刷新", onOpenBrowser)
-                MoreEntry("工具管理", "启用/停用内置工具，下一轮任务生效", onOpenTools)
+                MoreEntry("工具管理", "启用/停用内置工具，下一步请求生效", onOpenTools)
                 Card(
                     shape = RoundedCornerShape(22.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),

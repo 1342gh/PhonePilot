@@ -6,15 +6,15 @@ AI控制台（原 PhonePilot）是一款运行在 Android 手机上的本地 AI 
 
 ## 当前版本
 
-- **0.30.0**（versionCode 63）
+- **0.31.0**（versionCode 64）
 - `minSdk 30`，`targetSdk 35`（Android 15）
 - 仅打包 `arm64-v8a`
 
 ## 下载
 
-- [GitHub Releases v0.30.0](https://github.com/1342gh/PhonePilot/releases/tag/v0.30.0)
-- [AI-Console-0.30.0.apk](https://github.com/1342gh/PhonePilot/releases/download/v0.30.0/AI-Console-0.30.0.apk)
-- SHA-256：`7AF9B110A0E321A0D8FCD789A486665A145F4F44612A712C1557433E3C20F42C`
+- [GitHub Releases v0.31.0](https://github.com/1342gh/PhonePilot/releases/tag/v0.31.0)
+- [AI-Console-0.31.0.apk](https://github.com/1342gh/PhonePilot/releases/download/v0.31.0/AI-Console-0.31.0.apk)
+- SHA-256：`4F5207C6D884CBA6BD482896AEC6EBA3D63D6E5B87EFB69128169A1899523B81`
 
 ## 主要功能
 
@@ -29,6 +29,7 @@ AI控制台（原 PhonePilot）是一款运行在 Android 手机上的本地 AI 
   - `file_docx`：读取 .docx 正文，或把纯文本写入模板生成新 .docx。
 - **网络**：内置 WebView 浏览器（地址栏搜索、前进后退、刷新、下载）；Agent 工具 `web_search`、`web_download`。
 - **附件**：照片、视频、文本、PDF 等附件；图片/视频帧/PDF 页面可随消息发送给支持视觉的模型。
+- **工具感知**：每次模型请求都会收到当前可用工具的定义；系统提示会列出全部内置工具以及已停用/不可用名单。工具管理中的启用/停用会在下一次模型请求生效。
 - **其他**：内置 FFmpeg 音视频处理、Android 镜像工具、联网工具管理与逐工具说明。
 
 ## 环境要求
@@ -52,7 +53,7 @@ AI控制台（原 PhonePilot）是一款运行在 Android 手机上的本地 AI 
 app/build/outputs/apk/release/app-release.apk
 ```
 
-本地签名副本另存为 `dist/AI控制台-0.30.0.apk`；发布 APK 上传在 GitHub Releases 的 Assets 中。
+本地签名副本另存为 `dist/AI控制台-0.31.0.apk`；发布 APK 上传在 GitHub Releases 的 Assets 中。
 
 ## 使用步骤
 
